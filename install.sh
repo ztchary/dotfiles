@@ -18,7 +18,7 @@ timeout 1 firefox --headless -P dots --screenshot /dev/null || :
 
 ln -sfTv $root/config/firefox/user.js ~/.config/mozilla/firefox/dots/user.js
 ln -sfTv $root/config/firefox/chrome  ~/.config/mozilla/firefox/dots/chrome
-ln -sfTv $root/config/alacritty       ~/.config/alacritty
+ln -sfTv $root/config/foot            ~/.config/foot
 ln -sfTv $root/config/gtk.ini         ~/.config/gtk-3.0/settings.ini
 ln -sfTv $root/config/gtk.ini         ~/.config/gtk-4.0/settings.ini
 ln -sfTv $root/config/hypr            ~/.config/hypr
