@@ -54,7 +54,6 @@ hl.window_rule({
 
 hl.bind("SUPER + CTRL + ALT + ESCAPE", hl.dsp.exec_cmd("shutdown now"))
 hl.bind("SUPER + CTRL + ALT + SHIFT + ESCAPE", hl.dsp.exec_cmd("systemctl reboot --firmware-setup"))
-hl.bind("SUPER + ESCAPE", hl.dsp.exit())
 hl.bind("SUPER + T", hl.dsp.exec_cmd("foot tmux"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + Q", hl.dsp.window.kill())
