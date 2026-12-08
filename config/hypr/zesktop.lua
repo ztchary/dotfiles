@@ -29,6 +29,11 @@ hl.window_rule({
 	workspace = "12 silent"
 })
 
+hl.window_rule({
+	match = { class = "opendeck" },
+	workspace = "18 silent"
+})
+
 hl.on("window.open", function(w)
 	if w.class ~= "zenity" then return end
 	hl.dispatch(hl.dsp.window.close({ window = w }))
@@ -56,6 +61,7 @@ return {
 		hl.exec_cmd("discord")
 		hl.exec_cmd("spotify-launcher")
 		hl.exec_cmd("steam")
+		hl.exec_cmd("opendeck")
 	end
 }
 
