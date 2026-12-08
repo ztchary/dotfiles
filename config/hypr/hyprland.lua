@@ -30,10 +30,10 @@ hl.config({
 
 	animations = { enabled = false },
 
-	input = {
-		scroll_method = "on_button_down",
-		scroll_button = 274
-	},
+--	input = {
+--		scroll_method = "on_button_down",
+--		scroll_button = 274
+--	},
 
 	misc = {
 		disable_splash_rendering = true,
@@ -53,7 +53,6 @@ hl.window_rule({
 })
 
 hl.bind("SUPER + CTRL + ALT + ESCAPE", hl.dsp.exec_cmd("shutdown now"))
-hl.bind("SUPER + CTRL + ALT + SHIFT + ESCAPE", hl.dsp.exec_cmd("systemctl reboot --firmware-setup"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("foot tmux"))
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + SHIFT + Q", hl.dsp.window.kill())
@@ -66,21 +65,30 @@ hl.bind("SUPER + P", hl.dsp.exec_cmd("~/.config/hypr/picker.sh"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd("pkill waybar || waybar"))
 
-hl.bind("SUPER + h", hl.dsp.focus({ direction = "left"  }))
-hl.bind("SUPER + l", hl.dsp.focus({ direction = "right" }))
-hl.bind("SUPER + k", hl.dsp.focus({ direction = "up"    }))
-hl.bind("SUPER + j", hl.dsp.focus({ direction = "down"  }))
-hl.bind("SUPER + TAB", hl.dsp.focus({ workspace = "previous" }))
-hl.bind("SUPER + SHIFT + h", hl.dsp.window.move({ direction = "left"  }))
-hl.bind("SUPER + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
-hl.bind("SUPER + SHIFT + k", hl.dsp.window.move({ direction = "up"    }))
-hl.bind("SUPER + SHIFT + j", hl.dsp.window.move({ direction = "down"  }))
-hl.bind("SUPER + SHIFT + TAB", hl.dsp.window.move({ workspace = "previous" }))
+local WS_FOCUS = "SUPER + "
+local WS_WMOVE = "SUPER + SHIFT + "
 
-for i = 1, 10 do
-	hl.bind("SUPER + "..(i%10), hl.dsp.focus({ workspace = i }))
-	hl.bind("SUPER + SHIFT + "..(i%10), hl.dsp.window.move({ workspace = i }))
-	hl.workspace_rule({ workspace = i, monitor = i <= 5 and conf.monitor or conf.monitor2 })
+hl.bind(WS_FOCUS .. "H", hl.dsp.focus({ direction = "left"  }))
+hl.bind(WS_FOCUS .. "L", hl.dsp.focus({ direction = "right" }))
+hl.bind(WS_FOCUS .. "K", hl.dsp.focus({ direction = "up"    }))
+hl.bind(WS_FOCUS .. "J", hl.dsp.focus({ direction = "down"  }))
+hl.bind(WS_FOCUS .. "TAB", hl.dsp.focus({ monitor = "+1" }))
+hl.bind(WS_WMOVE .. "H", hl.dsp.window.move({ direction = "left"  }))
+hl.bind(WS_WMOVE .. "L", hl.dsp.window.move({ direction = "right" }))
+hl.bind(WS_WMOVE .. "K", hl.dsp.window.move({ direction = "up"    }))
+hl.bind(WS_WMOVE .. "J", hl.dsp.window.move({ direction = "down"  }))
+hl.bind(WS_WMOVE .. "TAB", hl.dsp.window.move({ monitor = "+1" }))
+
+for i = 1, 9 do
+	hl.bind(WS_FOCUS .. i, hl.dsp.focus({ workspace = "r~" .. i }))
+	hl.bind(WS_WMOVE .. i, hl.dsp.window.move({ workspace = "r~" .. i }))
+end
+
+for i = 1, #conf.monitors do
+	local ws = (i - 1) * 9
+	for j = 1, 9 do
+		hl.workspace_rule({ workspace = ws + j, monitor = conf.monitors[i] })
+	end
 end
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })

@@ -3,6 +3,8 @@ hl.bind("SUPER + SHIFT + ALT + S", hl.dsp.exec_cmd("hyprshot -m region -- immy")
 hl.bind("SUPER + M", hl.dsp.exec_cmd("~/dev/marker/marker.sh"))
 hl.bind("SUPER + mouse_up", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind("SUPER + mouse_down", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+hl.bind("SUPER + SHIFT + mouse_up", hl.dsp.exec_cmd("pactl set-source-volume alsa_input.pci-0000_0e_00.6.analog-stereo +1%"))
+hl.bind("SUPER + SHIFT + mouse_down", hl.dsp.exec_cmd("pactl set-source-volume alsa_input.pci-0000_0e_00.6.analog-stereo -1%"))
 hl.bind("SUPER + EQUAL", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
 hl.bind("SUPER + MINUS", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
 hl.bind("SUPER + BACKSPACE", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
@@ -10,20 +12,21 @@ hl.bind("CTRL + SHIFT + Pause", hl.dsp.exec_cmd("obsctl record toggle"))
 hl.bind("SHIFT + Pause", hl.dsp.exec_cmd("playerctl -p spotify play-pause"))
 hl.bind("CTRL + Pause", hl.dsp.exec_cmd("bt-toggle"))
 hl.bind("Pause", hl.dsp.exec_cmd("playerctl -p firefox play-pause"))
+hl.bind("XF86PowerOff", hl.dsp.exec_cmd("foot"))
 
 hl.window_rule({
 	match = { class = "discord" },
-	workspace = "6 silent"
+	workspace = "10 silent"
 })
 
 hl.window_rule({
 	match = { class = "Spotify" },
-	workspace = "7 silent"
+	workspace = "11 silent"
 })
 
 hl.window_rule({
 	match = { class = "steam" },
-	workspace = "8 silent"
+	workspace = "12 silent"
 })
 
 hl.on("window.open", function(w)
@@ -47,8 +50,7 @@ hl.monitor({
 })
 
 return {
-	monitor = "DP-1",
-	monitor2 = "HDMI-A-1",
+	monitors = { "DP-1", "HDMI-A-1" },
 	hidecursor = false,
 	start = function()
 		hl.exec_cmd("discord")
