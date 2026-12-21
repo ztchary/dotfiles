@@ -23,6 +23,7 @@ ln -sfTv $root/config/gtk.ini         ~/.config/gtk-3.0/settings.ini
 ln -sfTv $root/config/gtk.ini         ~/.config/gtk-4.0/settings.ini
 ln -sfTv $root/config/hypr            ~/.config/hypr
 ln -sfTv $root/config/mako            ~/.config/mako
+ln -sfTv $root/config/tmux            ~/.config/tmux
 ln -sfTv $root/config/nvim/init.lua   ~/.config/nvim/init.lua
 ln -sfTv $root/config/waybar          ~/.config/waybar
 ln -sfTv $root/config/wofi            ~/.config/wofi
